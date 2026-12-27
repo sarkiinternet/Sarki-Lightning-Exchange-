@@ -38,10 +38,11 @@ Set these in Render → your Web Service → Environment. Never put database cre
 | `DB_NAME` | Your FreeDB database name |
 | `DB_USER` | Your FreeDB username |
 | `DB_PASSWORD` | Your FreeDB database password |
-| `DB_SSL` | `true` |
 | `ADMIN_PASSWORD` | A strong, unique admin password |
 | `SESSION_SECRET` | A long random secret (at least 32 random characters) |
 | `NODE_ENV` | `production` |
+
+The database connection is configured without TLS. This is simpler, but database traffic is not encrypted between Render and FreeDB. If FreeDB requires encrypted connections, startup will fail; in that case SSL must be enabled using FreeDB’s supported connection settings.
 
 The server creates the `sarki_exchange_settings` table and inserts the initial rates on first startup. Defaults:
 - GHS → NGN: `122.218`
