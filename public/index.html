@@ -168,7 +168,9 @@ footer{padding:30px 18px 20px;text-align:center;color:#9aa294;font-size:10px}
   $("sendFlag").innerHTML=flagSvg(from);$("receiveFlag").innerHTML=flagSvg(to);
   $("sendName").textContent=reverse?"Nigerian Naira":"Ghanaian Cedi";
   $("receiveName").textContent=reverse?"Ghanaian Cedi":"Nigerian Naira";
-  $("rateText").textContent=reverse?`₦1 = GH₵${fmt(rates.ngn_to_ghs,6)}`:`GH₵1 = ₦${fmt(rates.ghs_to_ngn,3)}`;
+  // Always quote the Naira value of one Ghanaian Cedi.
+  const nairaPerCedi=reverse?1/Number(rates.ngn_to_ghs):Number(rates.ghs_to_ngn);
+  $("rateText").textContent=Number.isFinite(nairaPerCedi)&&nairaPerCedi>0?`₦${fmt(nairaPerCedi,3)} = GH₵1`:"Rate unavailable";
   $("converted").value=fmt(result,2);
   $("copy").dataset.copy=money(result,to);
   $("navWhatsapp").href=`https://wa.me/${rates.whatsapp_number}`;
