@@ -55,7 +55,7 @@ main{width:min(650px,calc(100% - 28px));margin:-82px auto 0;position:relative;z-
 .wa{display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap;border-radius:30px;padding:12px 15px;background:#a5d96f;color:#20430f;font-size:12px;font-weight:800}
 .wa svg{width:16px;height:16px;fill:currentColor}
 footer{padding:30px 18px 20px;text-align:center;color:#9aa294;font-size:10px}
-.admin-trigger{position:fixed;left:0;bottom:0;width:100%;height:18px;z-index:5;background:transparent;border:0;opacity:0}
+.kicker{font-family:inherit;cursor:pointer;touch-action:manipulation;background:transparent}
 .toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,15px);background:#172016;color:#fff;padding:11px 16px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:99;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .overlay{position:fixed;inset:0;background:#071303b8;backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
@@ -92,7 +92,7 @@ footer{padding:30px 18px 20px;text-align:center;color:#9aa294;font-size:10px}
    </a>
   </nav>
   <div class="hero-copy">
-   <div class="kicker">✦ &nbsp; CEDI ⇄ NAIRA</div>
+   <button type="button" class="kicker" id="adminTrigger" aria-label="Cedi to Naira">✦ &nbsp; CEDI ⇄ NAIRA</button>
    <h1>Exchange money.<br><span>Simply.</span></h1>
    <p>Check our current Cedi and Naira exchange rates, then message us to arrange your trade.</p>
   </div>
@@ -140,13 +140,13 @@ footer{padding:30px 18px 20px;text-align:center;color:#9aa294;font-size:10px}
   <div id="settingsView" hidden>
    <p>Each direction has its own independent rate. Saving replaces the previous value.</p>
    <div class="form-row"><label for="rateForward">GHS → NGN · Naira for GH₵1</label><input id="rateForward" type="number" min="0.000001" step="any"></div>
-   <div class="form-row"><label for="rateReverse">NGN → GHS · Cedis for ₦1</label><input id="rateReverse" type="number" min="0.000001" step="any"></div>
+   <div class="form-row"><label for="rateReverse">NGN → GHS · Naira for GH₵1</label><input id="rateReverse" type="number" min="0.000001" step="any"></div>
    <div class="form-row"><label for="phone">WhatsApp number (country code, digits only)</label><input id="phone" type="tel" inputmode="numeric"></div>
    <p class="admin-status" id="adminStatus">Connected to the live database.</p>
    <button class="primary" id="saveRates">Save rates</button>
    <button class="secondary" id="logout">Log out</button>
   </div>
-  <p class="admin-help">Admin access is hidden behind a seven-click gesture. The gesture only reveals login; your password is checked securely by the server.</p>
+  <p class="admin-help">Tap the CEDI ⇄ NAIRA badge seven times within four seconds to open admin login. The gesture only reveals login; your password is checked securely by the server.</p>
  </section>
 </div>
 <script>
@@ -212,8 +212,9 @@ footer{padding:30px 18px 20px;text-align:center;color:#9aa294;font-size:10px}
  $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("copy").dataset.copy);toast("Amount copied")}catch(e){toast("Copy unavailable in this browser")}});
  $("year").textContent=new Date().getFullYear();
  function showAdmin(){if(adminOpen)return;adminOpen=true;$("adminOverlay").classList.add("open");$("loginView").hidden=false;$("settingsView").hidden=true;$("adminPassword").value="";$("loginError").hidden=true;setTimeout(()=>$("adminPassword").focus(),80)}
- document.addEventListener("click",()=>{
-  const now=Date.now();tapTimes=tapTimes.filter(t=>now-t<7000);tapTimes.push(now);
+ $("adminTrigger").addEventListener("click",()=>{
+  if(adminOpen)return;
+  const now=Date.now();tapTimes=tapTimes.filter(t=>now-t<4000);tapTimes.push(now);
   if(tapTimes.length>=7){tapTimes=[];showAdmin()}
  },true);
  $("closeAdmin").addEventListener("click",()=>{$("adminOverlay").classList.remove("open");adminOpen=false});
@@ -224,7 +225,7 @@ footer{padding:30px 18px 20px;text-align:center;color:#9aa294;font-size:10px}
    const r=await fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:$("adminPassword").value})});
    if(!r.ok)throw new Error("Login failed");
    const data=await r.json();$("loginView").hidden=true;$("settingsView").hidden=false;
-   $("rateForward").value=data.ghs_to_ngn;$("rateReverse").value=data.ngn_to_ghs;$("phone").value=data.whatsapp_number;
+   $("rateForward").value=data.ghs_to_ngn;$("rateReverse").value=Number((1/Number(data.ngn_to_ghs)).toPrecision(12));$("phone").value=data.whatsapp_number;
    $("adminStatus").textContent="Connected · changes update for every visitor.";
   }catch(e){$("loginError").hidden=false}
   finally{$("loginButton").disabled=false}
@@ -232,8 +233,8 @@ footer{padding:30px 18px 20px;text-align:center;color:#9aa294;font-size:10px}
  $("loginButton").addEventListener("click",login);
  $("adminPassword").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
  $("saveRates").addEventListener("click",async()=>{
-  const a=Number($("rateForward").value),b=Number($("rateReverse").value),phone=$("phone").value.replace(/\D/g,"");
-  if(!(a>0&&b>0)){toast("Enter two valid rates");return}
+  const a=Number($("rateForward").value),reversePrice=Number($("rateReverse").value),b=1/reversePrice,phone=$("phone").value.replace(/\D/g,"");
+  if(!(Number.isFinite(a)&&Number.isFinite(b)&&a>0&&reversePrice>0&&b>0)){toast("Enter two valid rates");return}
   if(phone.length<10||phone.length>15){toast("Enter a valid WhatsApp number");return}
   $("saveRates").disabled=true;
   try{
