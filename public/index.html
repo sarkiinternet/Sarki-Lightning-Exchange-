@@ -55,7 +55,7 @@ main{width:min(650px,calc(100% - 28px));margin:-82px auto 0;position:relative;z-
 .wa{display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap;border-radius:30px;padding:12px 15px;background:#a5d96f;color:#20430f;font-size:12px;font-weight:800}
 .wa svg{width:16px;height:16px;fill:currentColor}
 footer{padding:30px 18px 20px;text-align:center;color:#9aa294;font-size:10px}
-.kicker{font-family:inherit;cursor:pointer;touch-action:manipulation;background:transparent}
+.kicker{font-family:inherit;cursor:default;touch-action:manipulation;background:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,15px);background:#172016;color:#fff;padding:11px 16px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:99;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .overlay{position:fixed;inset:0;background:#071303b8;backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
@@ -101,7 +101,7 @@ footer{padding:30px 18px 20px;text-align:center;color:#9aa294;font-size:10px}
   <section class="converter">
    <div class="rate-head">
     <div class="caption">Sarki exchange rate</div>
-    <div class="rate" id="rateText">GH¢1 = ₦0</div>
+    <div class="rate" id="rateText">₵1 = ₦0</div>
    </div>
    <div class="field-head"><label id="sendLabel" for="amount">You send</label><span class="currency-name" id="sendName">Ghanaian Cedi</span></div>
    <div class="amount-wrap">
@@ -139,8 +139,8 @@ footer{padding:30px 18px 20px;text-align:center;color:#9aa294;font-size:10px}
   </div>
   <div id="settingsView" hidden>
    <p>Each direction has its own independent rate. Saving replaces the previous value.</p>
-   <div class="form-row"><label for="rateForward">GHS → NGN · Naira for GH₵1</label><input id="rateForward" type="number" min="0.000001" step="any"></div>
-   <div class="form-row"><label for="rateReverse">NGN → GHS · Naira for GH₵1</label><input id="rateReverse" type="number" min="0.000001" step="any"></div>
+   <div class="form-row"><label for="rateForward">GHS → NGN · Naira for ₵1</label><input id="rateForward" type="number" min="0.000001" step="any"></div>
+   <div class="form-row"><label for="rateReverse">NGN → GHS · Naira for ₵1</label><input id="rateReverse" type="number" min="0.000001" step="any"></div>
    <div class="form-row"><label for="phone">WhatsApp number (country code, digits only)</label><input id="phone" type="tel" inputmode="numeric"></div>
    <p class="admin-status" id="adminStatus">Connected to the live database.</p>
    <button class="primary" id="saveRates">Save rates</button>
@@ -155,7 +155,7 @@ footer{padding:30px 18px 20px;text-align:center;color:#9aa294;font-size:10px}
  let rates={ghs_to_ngn:122.218,ngn_to_ghs:0.008182,whatsapp_number:"2349123040739"};
  let reverse=false, adminOpen=false, tapTimes=[];
  const fmt=(n,d=2)=>new Intl.NumberFormat("en-NG",{maximumFractionDigits:d}).format(Number.isFinite(n)?n:0);
- const money=(n,c)=>`${c==="NGN"?"₦":"GH₵"}${fmt(n,2)}`;
+ const money=(n,c)=>`${c==="NGN"?"₦":"₵"}${fmt(n,2)}`;
  function flagSvg(code){
   if(code==="GHS") return '<svg viewBox="0 0 36 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ghana"><path fill="#CE1126" d="M0 0h36v8H0z"/><path fill="#FCD116" d="M0 8h36v8H0z"/><path fill="#006B3F" d="M0 16h36v8H0z"/><path fill="#111" d="m18 8.2 1.15 3.55h3.73l-3.02 2.2 1.15 3.55L18 15.3l-3.01 2.2 1.15-3.55-3.02-2.2h3.73z"/></svg>';
   return '<svg viewBox="0 0 36 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nigeria"><path fill="#008751" d="M0 0h12v24H0z"/><path fill="#fff" d="M12 0h12v24H12z"/><path fill="#008751" d="M24 0h12v24H24z"/></svg>';
@@ -170,7 +170,7 @@ footer{padding:30px 18px 20px;text-align:center;color:#9aa294;font-size:10px}
   $("receiveName").textContent=reverse?"Ghanaian Cedi":"Nigerian Naira";
   // Quote one cedi in naira, with the sending currency on the left.
   const nairaPerCedi=reverse?1/Number(rates.ngn_to_ghs):Number(rates.ghs_to_ngn);
-  $("rateText").textContent=Number.isFinite(nairaPerCedi)&&nairaPerCedi>0?(reverse?`₦${fmt(nairaPerCedi,3)} = GH¢1`:`GH¢1 = ₦${fmt(nairaPerCedi,3)}`):"Rate unavailable";
+  $("rateText").textContent=Number.isFinite(nairaPerCedi)&&nairaPerCedi>0?(reverse?`₦${fmt(nairaPerCedi,3)} = ₵1`:`₵1 = ₦${fmt(nairaPerCedi,3)}`):"Rate unavailable";
   $("converted").value=fmt(result,2);
   $("copy").dataset.copy=money(result,to);
   $("navWhatsapp").href=`https://wa.me/${rates.whatsapp_number}`;
