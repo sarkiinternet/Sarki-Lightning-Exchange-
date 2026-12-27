@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123900">
+<meta name="description" content="Sarki Cedi and Naira exchange rate converter.">
+<title>Sarki — Cedi ⇄ Naira</title>
+<style>
+:root{--green:#143b00;--green2:#204e08;--lime:#b7f36b;--lime2:#a6e85a;--ink:#171b16;--muted:#727b70;--line:#dfe5dc;--bg:#f7f8f6;--white:#fff;--danger:#b42318}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}button{cursor:pointer}.page{min-height:100vh;display:flex;flex-direction:column}
+.hero{background:var(--green);color:#fff;padding:0 22px 118px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff12;border-radius:50%;pointer-events:none}
+.hero:before{width:460px;height:460px;right:-190px;top:-295px}.hero:after{width:330px;height:330px;right:-120px;top:-230px}
+.nav{height:76px;max-width:1060px;margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:11px;color:white;text-decoration:none;font-size:20px;font-weight:900;letter-spacing:.14em}
+.brand-mark{width:39px;height:39px;border-radius:12px;background:var(--lime);color:var(--green);display:grid;place-items:center;font-size:24px;font-weight:950;letter-spacing:-.06em}
+.desk{display:flex;align-items:center;gap:8px;background:#ffffff12;color:#dcebd3;border-radius:30px;padding:9px 13px;font-size:12px;font-weight:650}
+.desk i{width:8px;height:8px;background:var(--lime);border-radius:50%;box-shadow:0 0 0 4px #b7f36b20}
+.hero-copy{max-width:690px;margin:0 auto;text-align:center;padding-top:43px;position:relative;z-index:1}
+.kicker{display:inline-flex;gap:9px;align-items:center;border:1px solid #b7f36b55;color:var(--lime);border-radius:30px;padding:8px 14px;font-size:11px;font-weight:850;letter-spacing:.12em}
+.hero h1{font-size:clamp(32px,6vw,48px);line-height:1.08;letter-spacing:-.055em;margin:21px 0 11px;font-weight:850}
+.hero h1 span{color:var(--lime)}
+.hero-copy p{margin:0 auto;color:#c8d8bf;font-size:14px;line-height:1.65;max-width:510px}
+main{width:min(650px,calc(100% - 28px));margin:-82px auto 0;position:relative;z-index:2;flex:1}
+.converter{background:var(--white);border:1px solid #e7ebe4;border-radius:25px;padding:27px 25px 23px;box-shadow:0 18px 55px #102d0618}
+.rate-head{text-align:center;margin-bottom:24px}
+.rate-head .caption{font-size:11px;font-weight:800;color:#788174;letter-spacing:.11em;text-transform:uppercase}
+.rate-head .rate{font-size:clamp(18px,4.5vw,23px);font-weight:850;letter-spacing:-.04em;color:var(--green);margin-top:7px}
+.field-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:12px}
+.field-head label{font-size:13px;font-weight:800;color:#3e493a}
+.currency-name{font-size:12px;color:#798273;font-weight:650}
+.amount-wrap{height:76px;border:1.5px solid #d9e0d5;border-radius:15px;display:flex;align-items:center;padding:0 15px;transition:.18s}
+.amount-wrap:focus-within{border-color:#8cc94d;box-shadow:0 0 0 4px #b7f36b24}
+.amount-wrap input{border:0;outline:0;min-width:0;width:100%;background:transparent;font-size:clamp(25px,5vw,32px);font-weight:800;letter-spacing:-.045em;color:#171b16}
+.amount-wrap input[readonly]{color:#1b2518}
+.currency-tag{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:850;white-space:nowrap}
+.flag{font-size:21px}
+.swapline{height:64px;display:flex;align-items:center;justify-content:center}
+.swap{width:46px;height:46px;border:0;border-radius:50%;background:var(--lime);color:var(--green);font-size:25px;font-weight:850;transition:transform .2s}
+.swap:active{transform:rotate(180deg) scale(.95)}
+.bottom-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.estimate{font-size:11px;color:#7c8677;line-height:1.5}
+.copy{border:1px solid #dce5d5;background:#fff;border-radius:10px;color:var(--green);font-size:11px;font-weight:800;padding:9px 12px}
+.note{margin:14px 2px 0;text-align:center;font-size:10px;color:#929a8d;line-height:1.55}
+.contact{margin:17px auto 0;display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--green);color:#fff;border-radius:18px;padding:17px 18px}
+.contact strong{display:block;font-size:14px;margin-bottom:4px}
+.contact span{display:block;font-size:11px;color:#c5d7ba;line-height:1.45}
+.wa{display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap;border-radius:30px;padding:12px 15px;background:var(--lime);color:var(--green);font-size:12px;font-weight:850}
+.wa svg{width:16px;height:16px;fill:currentColor}
+footer{padding:30px 18px 20px;text-align:center;color:#9aa294;font-size:10px}
+.admin-trigger{position:fixed;left:0;bottom:0;width:100%;height:18px;z-index:5;background:transparent;border:0;opacity:0}
+.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,15px);background:#172016;color:#fff;padding:11px 16px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:99;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.overlay{position:fixed;inset:0;background:#071303b8;backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}
+.overlay.open{display:flex}
+.panel{width:min(100%,420px);max-height:90vh;overflow:auto;background:#fff;border-radius:22px;padding:23px;box-shadow:0 24px 80px #0004}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.panel h2{font-size:20px;letter-spacing:-.04em;margin:0}
+.close{border:0;border-radius:50%;width:34px;height:34px;background:#f0f3ed;font-size:21px;color:#53604d}
+.panel p{font-size:12px;line-height:1.55;color:#778172}
+.form-row{margin:13px 0}.form-row label{display:block;font-size:12px;font-weight:800;color:#485343;margin-bottom:7px}
+.form-row input{height:47px;width:100%;border:1px solid #dce4d8;border-radius:11px;padding:0 12px;outline:0;font-size:15px}
+.form-row input:focus{border-color:#8cc94d;box-shadow:0 0 0 3px #b7f36b30}
+.primary{width:100%;border:0;border-radius:11px;background:var(--green);color:#fff;font-weight:800;padding:13px;margin-top:7px}
+.secondary{width:100%;border:1px solid #dfe6da;border-radius:11px;background:#fff;color:#53604d;font-weight:750;padding:12px;margin-top:9px}
+.error{color:var(--danger)!important;font-size:12px!important}
+.admin-help{font-size:10px!important;background:#f4f8ef;padding:10px;border-radius:10px;margin-top:14px}
+.admin-status{font-size:11px;color:#697464;margin:10px 0}
+@media(max-width:540px){
+ .hero{padding:0 16px 112px}.nav{height:68px}.hero-copy{padding-top:35px}.hero-copy p{font-size:12px}
+ main{width:calc(100% - 22px);margin-top:-76px}.converter{padding:23px 16px 19px;border-radius:22px}
+ .amount-wrap{height:70px;padding:0 12px}.currency-tag{font-size:14px}.swapline{height:59px}
+ .contact{align-items:flex-start;flex-direction:column;padding:17px}.wa{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+<div class="page">
+ <header class="hero">
+  <nav class="nav">
+   <a class="brand" href="#"><span class="brand-mark">S</span><span>SARKI</span></a>
+   <div class="desk"><i></i> Exchange desk</div>
+  </nav>
+  <div class="hero-copy">
+   <div class="kicker">✦ &nbsp; CEDI ⇄ NAIRA</div>
+   <h1>Exchange money.<br><span>Simply.</span></h1>
+   <p>Check our current Cedi and Naira exchange rates, then message us to arrange your trade.</p>
+  </div>
+ </header>
+ <main>
+  <section class="converter">
+   <div class="rate-head">
+    <div class="caption">Sarki exchange rate</div>
+    <div class="rate" id="rateText">GH₵1 GHS = ₦122.218 NGN</div>
+   </div>
+   <div class="field-head"><label id="sendLabel" for="amount">You send</label><span class="currency-name" id="sendName">Ghanaian Cedi</span></div>
+   <div class="amount-wrap">
+    <input id="amount" type="number" min="0" step="any" inputmode="decimal" value="1000" aria-label="Amount to send">
+    <div class="currency-tag"><span class="flag" id="sendFlag">🇬🇭</span><span id="sendCode">GHS</span></div>
+   </div>
+   <div class="swapline"><button class="swap" id="swap" aria-label="Swap direction">↑↓</button></div>
+   <div class="field-head"><label for="converted">They receive</label><span class="currency-name" id="receiveName">Nigerian Naira</span></div>
+   <div class="amount-wrap">
+    <input id="converted" type="text" readonly value="122,218" aria-label="Amount to receive">
+    <div class="currency-tag"><span class="flag" id="receiveFlag">🇳🇬</span><span id="receiveCode">NGN</span></div>
+   </div>
+   <div class="bottom-line"><div class="estimate" id="estimate">Estimated amount to receive. Final rate confirmed on WhatsApp.</div><button class="copy" id="copy">Copy amount</button></div>
+   <p class="note">Rates are set by Sarki and may change. Confirm the final rate with us before sending money.</p>
+  </section>
+  <section class="contact">
+   <div><strong>Want to make an exchange?</strong><span>Chat with Sarki to confirm the rate and arrange your trade.</span></div>
+   <a class="wa" id="whatsapp" href="https://wa.me/2349123040739" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.12 0C5.56 0 .22 5.34.22 11.9c0 2.1.55 4.15 1.6 5.96L.12 24l6.3-1.65a11.9 11.9 0 0 0 5.7 1.45h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.51-8.42ZM12.13 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9a9.83 9.83 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.42c-.3-.15-1.77-.87-2.05-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.96 1.17-.18.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.49-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.52.08-.8.37-.28.3-1.05 1.02-1.05 2.48s1.08 2.88 1.23 3.08c.15.2 2.12 3.24 5.14 4.54.72.31 1.28.5 1.72.64.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.18-1.42-.08-.13-.28-.2-.58-.35Z"/></svg>
+    WhatsApp us
+   </a>
+  </section>
+ </main>
+ <footer>© <span id="year"></span> Sarki · Cedi ⇄ Naira exchange</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+ <section class="panel">
+  <div class="panel-head"><h2 id="adminTitle">Sarki admin</h2><button class="close" id="closeAdmin" aria-label="Close">×</button></div>
+  <div id="loginView">
+   <p>Admin access. Enter your password to manage the live exchange rates.</p>
+   <div class="form-row"><label for="adminPassword">Admin password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password"></div>
+   <p class="error" id="loginError" hidden>Login failed. Check your password and try again.</p>
+   <button class="primary" id="loginButton">Log in</button>
+  </div>
+  <div id="settingsView" hidden>
+   <p>Each direction has its own independent rate. Saving replaces the previous value.</p>
+   <div class="form-row"><label for="rateForward">GHS → NGN · Naira for GH₵1</label><input id="rateForward" type="number" min="0.000001" step="any"></div>
+   <div class="form-row"><label for="rateReverse">NGN → GHS · Cedis for ₦1</label><input id="rateReverse" type="number" min="0.000001" step="any"></div>
+   <div class="form-row"><label for="phone">WhatsApp number (country code, digits only)</label><input id="phone" type="tel" inputmode="numeric"></div>
+   <p class="admin-status" id="adminStatus">Connected to the live database.</p>
+   <button class="primary" id="saveRates">Save rates</button>
+   <button class="secondary" id="logout">Log out</button>
+  </div>
+  <p class="admin-help">Admin access is hidden behind a seven-click gesture. The gesture only reveals login; your password is checked securely by the server.</p>
+ </section>
+</div>
+<script>
+(() => {
+ const $ = id => document.getElementById(id);
+ let rates={ghs_to_ngn:122.218,ngn_to_ghs:0.008182,whatsapp_number:"2349123040739"};
+ let reverse=false, adminOpen=false, tapTimes=[];
+ const fmt=(n,d=2)=>new Intl.NumberFormat("en-NG",{maximumFractionDigits:d}).format(Number.isFinite(n)?n:0);
+ const money=(n,c)=>`${c==="NGN"?"₦":"GH₵"}${fmt(n,2)}`;
+ function toast(s){$("toast").textContent=s;$("toast").classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").classList.remove("show"),2300)}
+ function update(){
+  const amt=Math.max(0,Number($("amount").value)||0),from=reverse?"NGN":"GHS",to=reverse?"GHS":"NGN";
+  const result=amt*(reverse?Number(rates.ngn_to_ghs):Number(rates.ghs_to_ngn));
+  $("sendCode").textContent=from;$("receiveCode").textContent=to;
+  $("sendFlag").textContent=reverse?"🇳🇬":"🇬🇭";$("receiveFlag").textContent=reverse?"🇬🇭":"🇳🇬";
+  $("sendName").textContent=reverse?"Nigerian Naira":"Ghanaian Cedi";
+  $("receiveName").textContent=reverse?"Ghanaian Cedi":"Nigerian Naira";
+  $("rateText").textContent=reverse?`₦1 NGN = GH₵${fmt(rates.ngn_to_ghs,6)} GHS`:`GH₵1 GHS = ₦${fmt(rates.ghs_to_ngn,3)} NGN`;
+  $("converted").value=fmt(result,2);
+  $("copy").dataset.copy=money(result,to);
+  $("whatsapp").href=`https://wa.me/${rates.whatsapp_number}?text=${encodeURIComponent(`Hello Sarki, I want to exchange ${fmt(amt,2)} ${from} to ${to}. Please confirm your current rate and the amount I will receive.`)}`;
+ }
+ async function loadRates(){
+  try{
+   const r=await fetch("/api/rates",{cache:"no-store"});if(!r.ok)throw new Error("Could not load rates");
+   const data=await r.json();rates={...rates,...data};update();
+  }catch(e){toast("Could not load live rates. Please refresh.");}
+ }
+ $("amount").addEventListener("input",update);
+ $("swap").addEventListener("click",()=>{reverse=!reverse;update()});
+ $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("copy").dataset.copy);toast("Amount copied")}catch(e){toast("Copy unavailable in this browser")}});
+ $("year").textContent=new Date().getFullYear();
+ function showAdmin(){if(adminOpen)return;adminOpen=true;$("adminOverlay").classList.add("open");$("loginView").hidden=false;$("settingsView").hidden=true;$("adminPassword").value="";$("loginError").hidden=true;setTimeout(()=>$("adminPassword").focus(),80)}
+ document.addEventListener("click",()=>{
+  const now=Date.now();tapTimes=tapTimes.filter(t=>now-t<7000);tapTimes.push(now);
+  if(tapTimes.length>=7){tapTimes=[];showAdmin()}
+ },true);
+ $("closeAdmin").addEventListener("click",()=>{$("adminOverlay").classList.remove("open");adminOpen=false});
+ $("adminOverlay").addEventListener("click",e=>{if(e.target===$("adminOverlay")){$("adminOverlay").classList.remove("open");adminOpen=false}});
+ async function login(){
+  $("loginButton").disabled=true;
+  try{
+   const r=await fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:$("adminPassword").value})});
+   if(!r.ok)throw new Error("Login failed");
+   const data=await r.json();$("loginView").hidden=true;$("settingsView").hidden=false;
+   $("rateForward").value=data.ghs_to_ngn;$("rateReverse").value=data.ngn_to_ghs;$("phone").value=data.whatsapp_number;
+   $("adminStatus").textContent="Connected · changes update for every visitor.";
+  }catch(e){$("loginError").hidden=false}
+  finally{$("loginButton").disabled=false}
+ }
+ $("loginButton").addEventListener("click",login);
+ $("adminPassword").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+ $("saveRates").addEventListener("click",async()=>{
+  const a=Number($("rateForward").value),b=Number($("rateReverse").value),phone=$("phone").value.replace(/\D/g,"");
+  if(!(a>0&&b>0)){toast("Enter two valid rates");return}
+  if(phone.length<10||phone.length>15){toast("Enter a valid WhatsApp number");return}
+  $("saveRates").disabled=true;
+  try{
+   const r=await fetch("/api/admin/rates",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({ghs_to_ngn:a,ngn_to_ghs:b,whatsapp_number:phone})});
+   if(r.status===401)throw new Error("Session expired. Log in again.");
+   if(!r.ok)throw new Error("Could not save changes");
+   rates={...rates,ghs_to_ngn:a,ngn_to_ghs:b,whatsapp_number:phone};update();toast("Rates updated for everyone");
+  }catch(e){toast(e.message)}
+  finally{$("saveRates").disabled=false}
+ });
+ $("logout").addEventListener("click",async()=>{await fetch("/api/admin/logout",{method:"POST"});$("settingsView").hidden=true;$("loginView").hidden=false;$("adminPassword").value="";});
+ loadRates();
+})();
+</script>
+</body>
+</html>
