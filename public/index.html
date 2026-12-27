@@ -105,7 +105,7 @@ footer{padding:30px 18px 20px;text-align:center;color:#9aa294;font-size:10px}
    </div>
    <div class="field-head"><label id="sendLabel" for="amount">You send</label><span class="currency-name" id="sendName">Ghanaian Cedi</span></div>
    <div class="amount-wrap">
-    <input id="amount" type="number" min="0" step="any" inputmode="decimal" value="1000" aria-label="Amount to send">
+    <input id="amount" type="text" inputmode="decimal" autocomplete="off" value="1,000" aria-label="Amount to send">
     <div class="currency-tag"><span class="flag" id="sendFlag" aria-label="Ghana flag"></span><span id="sendCode">GHS</span></div>
    </div>
    <div class="swapline"><button class="swap" id="swap" type="button" aria-label="Swap currency direction" title="Swap currencies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v15m-4-4 4 4 4-4M16 21V6m-4 4 4-4 4 4"/></svg></button></div>
@@ -162,7 +162,7 @@ footer{padding:30px 18px 20px;text-align:center;color:#9aa294;font-size:10px}
  }
  function toast(s){$("toast").textContent=s;$("toast").classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").classList.remove("show"),2300)}
  function update(){
-  const amt=Math.max(0,Number($("amount").value)||0),from=reverse?"NGN":"GHS",to=reverse?"GHS":"NGN";
+  const amt=Math.max(0,Number($("amount").value.replace(/,/g,""))||0),from=reverse?"NGN":"GHS",to=reverse?"GHS":"NGN";
   const result=amt*(reverse?Number(rates.ngn_to_ghs):Number(rates.ghs_to_ngn));
   $("sendCode").textContent=from;$("receiveCode").textContent=to;
   $("sendFlag").innerHTML=flagSvg(from);$("receiveFlag").innerHTML=flagSvg(to);
@@ -182,7 +182,32 @@ footer{padding:30px 18px 20px;text-align:center;color:#9aa294;font-size:10px}
    const data=await r.json();rates={...rates,...data};update();
   }catch(e){toast("Could not load live rates. Please refresh.");}
  }
- $("amount").addEventListener("input",update);
+ // Group thousands while keeping decimal input and the caret intact.
+ function formatAmount(){
+  const el=$("amount"), original=el.value, caret=el.selectionStart ?? original.length;
+  const clean=v=>v.replace(/,/g,"").replace(/[^0-9.]/g,"");
+  const raw=clean(original), parts=raw.split("."), whole=parts.shift()||"";
+  const decimal=parts.length?"."+parts.join(""):"";
+  const formatted=whole.replace(/\B(?=(\d{3})+(?!\d))/g,",")+decimal;
+  const before=clean(original.slice(0,caret));
+  const firstDot=before.indexOf(".");
+  const count=firstDot<0?before.length:firstDot+1+before.slice(firstDot+1).replace(/\./g,"").length;
+  el.value=formatted;
+  let pos=0, seen=0;
+  while(pos<formatted.length && seen<count){if(formatted[pos]!==",")seen++;pos++;}
+  el.setSelectionRange(pos,pos);
+  update();
+ }
+ $("amount").addEventListener("input",formatAmount);
+ $("amount").addEventListener("beforeinput",e=>{
+  const el=e.target, p=el.selectionStart;
+  if(p!==el.selectionEnd || p===null)return;
+  if(e.inputType==="deleteContentBackward" && p>0 && el.value[p-1]===","){
+   e.preventDefault();el.setRangeText("",Math.max(0,p-2),p,"end");formatAmount();
+  }else if(e.inputType==="deleteContentForward" && el.value[p]===","){
+   e.preventDefault();el.setRangeText("",p,Math.min(el.value.length,p+2),"start");formatAmount();
+  }
+ });
  $("swap").addEventListener("click",()=>{reverse=!reverse;update()});
  $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("copy").dataset.copy);toast("Amount copied")}catch(e){toast("Copy unavailable in this browser")}});
  $("year").textContent=new Date().getFullYear();
