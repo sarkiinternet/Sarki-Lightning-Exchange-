@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173800">
+<meta name="description" content="Convert Ghanaian Cedi to Nigerian Naira with Sarki. Get in touch to trade.">
+<title>Sarki | Cedi to Naira</title>
+<style>
+:root{--forest:#173800;--forest2:#204b08;--lime:#b6f36a;--lime2:#a8e95b;--ink:#172016;--muted:#748071;--line:#e6ebe2;--paper:#fff;--soft:#f6f9f2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f7f9f5;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}
+button{cursor:pointer}
+.site-shell{min-height:100vh;overflow:hidden}
+.top{background:var(--forest);color:white;position:relative;overflow:hidden}
+.top:before{content:"";position:absolute;width:440px;height:440px;border:1px solid rgba(182,243,106,.12);border-radius:50%;right:-190px;top:-250px}
+.top:after{content:"";position:absolute;width:300px;height:300px;border:1px solid rgba(182,243,106,.09);border-radius:50%;right:-95px;top:-180px}
+.nav{height:76px;width:min(1120px,calc(100% - 42px));margin:auto;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2;border-bottom:1px solid rgba(255,255,255,.12)}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:17px;font-weight:850;letter-spacing:.14em}
+.brand-mark{width:37px;height:37px;border-radius:12px;background:var(--lime);display:grid;place-items:center;color:var(--forest);font-size:23px;font-weight:950;letter-spacing:-.08em;transform:skew(-7deg)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.rate-pill{display:flex;align-items:center;gap:7px;padding:9px 13px;border-radius:999px;background:rgba(255,255,255,.09);font-size:12px;color:#dcebd2}
+.rate-dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(182,243,106,.12)}
+.hero{width:min(1120px,calc(100% - 42px));margin:auto;padding:55px 0 145px;position:relative;z-index:1;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid rgba(182,243,106,.25);border-radius:999px;color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.hero h1{font-size:clamp(36px,6vw,62px);line-height:1.04;letter-spacing:-.055em;margin:22px 0 14px;font-weight:850;color:#fff}
+.hero h1 span{color:var(--lime)}
+.hero p{max-width:550px;margin:0 auto;color:#c4d5b9;font-size:15px;line-height:1.7}
+.main{width:min(1120px,calc(100% - 36px));margin:-100px auto 0;position:relative;z-index:3;padding-bottom:60px}
+.converter{max-width:650px;margin:0 auto;background:#fff;border:1px solid rgba(23,56,0,.07);border-radius:28px;padding:30px;box-shadow:0 24px 70px rgba(16,39,4,.15)}
+.card-head{text-align:center;margin-bottom:27px}
+.card-head .small{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.current-rate{margin-top:8px;font-size:20px;font-weight:850;letter-spacing:-.035em;color:var(--forest)}
+.current-rate small{font-size:12px;font-weight:650;color:var(--muted);letter-spacing:0}
+.field-label{display:flex;align-items:center;justify-content:space-between;margin:0 0 9px;font-size:13px;font-weight:750;color:#485344}
+.amount-box{height:78px;border:1.5px solid #dce3d7;border-radius:16px;display:flex;align-items:center;padding:0 17px;transition:border .2s,box-shadow .2s;background:#fff}
+.amount-box:focus-within{border-color:#8ecb4d;box-shadow:0 0 0 4px rgba(182,243,106,.19)}
+.amount-box input{width:100%;min-width:0;border:0;outline:0;background:transparent;font-size:clamp(25px,5vw,34px);font-weight:800;letter-spacing:-.045em;color:var(--ink)}
+.currency{display:flex;align-items:center;gap:7px;white-space:nowrap;font-weight:850;font-size:17px;color:#263323}
+.flag{font-size:20px}
+.swap-row{height:70px;display:flex;align-items:center;justify-content:center}
+.swap{width:48px;height:48px;border:0;border-radius:50%;background:var(--lime);color:var(--forest);font-size:25px;font-weight:900;box-shadow:0 5px 14px rgba(100,150,40,.16);transition:transform .2s,background .2s}
+.swap:hover{transform:rotate(180deg);background:#a6e85a}
+.quick-title{font-size:11px;color:#899286;font-weight:750;margin:19px 0 10px;text-transform:uppercase;letter-spacing:.08em}
+.quick{display:flex;gap:8px;flex-wrap:wrap}
+.quick button{border:1px solid #e4eadf;background:#f8faf6;color:#4b5a45;border-radius:10px;padding:8px 13px;font-size:12px;font-weight:750}
+.quick button:hover{border-color:#a7dc70;background:#f2fae9}
+.result{margin-top:22px;padding:18px 19px;border-radius:17px;background:#f3f9ec;border:1px solid #e2efd5;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.result-label{font-size:12px;color:#62715a;font-weight:700}
+.result-value{font-size:clamp(24px,5vw,31px);font-weight:900;letter-spacing:-.045em;color:var(--forest);margin-top:4px;word-break:break-word}
+.copy-btn{flex:0 0 auto;border:1px solid #d5e7c7;background:#fff;color:var(--forest);border-radius:11px;padding:10px 13px;font-size:12px;font-weight:800}
+.copy-btn:active{transform:scale(.97)}
+.rate-note{text-align:center;font-size:11px;color:#929b8c;line-height:1.6;margin:14px 0 0}
+.contact{max-width:650px;margin:24px auto 0;border-radius:24px;background:var(--forest);padding:25px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;color:white;box-shadow:0 12px 28px rgba(23,56,0,.12)}
+.contact-copy strong{display:block;font-size:17px;letter-spacing:-.02em;margin-bottom:5px}
+.contact-copy span{font-size:12px;color:#c3d5b8;line-height:1.5}
+.whatsapp{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border:0;border-radius:999px;background:var(--lime);color:#183b09;padding:13px 18px;font-size:13px;font-weight:850;transition:transform .2s,background .2s}
+.whatsapp:hover{transform:translateY(-2px);background:#c5ff7d}
+.whatsapp svg{width:17px;height:17px;fill:currentColor}
+.info{max-width:650px;margin:45px auto 0;text-align:center}
+.info h2{font-size:23px;letter-spacing:-.04em;margin:0 0 10px}
+.info p{margin:0 auto;max-width:500px;color:#768171;font-size:13px;line-height:1.75}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:23px}
+.feature{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px 12px;text-align:center}
+.feature-icon{width:36px;height:36px;border-radius:12px;background:#eff8e6;display:grid;place-items:center;margin:0 auto 10px;color:var(--forest);font-size:17px}
+.feature strong{display:block;font-size:12px;margin-bottom:4px}
+.feature span{font-size:10px;color:#899286;line-height:1.45}
+.footer{border-top:1px solid #e8ede4;background:#fff;padding:22px 18px calc(22px + env(safe-area-inset-bottom));text-align:center;color:#929b8d;font-size:11px}
+.footer-inner{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.admin-link{border:0;background:transparent;color:#929b8d;font-size:11px;text-decoration:underline;text-underline-offset:3px;padding:6px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#172016;color:#fff;padding:11px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:30;box-shadow:0 8px 30px #0002}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-backdrop{position:fixed;inset:0;background:rgba(9,20,5,.62);backdrop-filter:blur(5px);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.open{display:flex}
+.modal{width:min(100%,440px);background:#fff;border-radius:23px;padding:25px;box-shadow:0 25px 90px #0004;max-height:90vh;overflow:auto}
+.modal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:19px}
+.modal-top h2{margin:0;font-size:21px;letter-spacing:-.04em}
+.close{width:34px;height:34px;border:0;border-radius:50%;background:#f1f4ee;color:#485344;font-size:20px}
+.modal p{font-size:12px;color:#788373;line-height:1.6;margin:0 0 18px}
+.admin-field{display:block;margin:14px 0}
+.admin-field span{display:block;font-size:12px;font-weight:750;color:#53604d;margin-bottom:7px}
+.admin-field input{width:100%;height:49px;border:1px solid #dce4d7;border-radius:12px;padding:0 13px;outline:0;font-size:15px}
+.admin-field input:focus{border-color:#91ce53;box-shadow:0 0 0 3px #b6f36a33}
+.primary{width:100%;border:0;border-radius:12px;background:var(--forest);color:white;padding:14px;font-weight:800;font-size:13px;margin-top:8px}
+.primary:hover{background:#285b0b}
+.secondary{width:100%;border:1px solid #e0e7da;border-radius:12px;background:#fff;color:#52604b;padding:12px;font-weight:750;font-size:12px;margin-top:9px}
+.admin-warning{background:#fff8e8;border:1px solid #f1e4c4;border-radius:12px;padding:11px 12px;font-size:11px!important;color:#786238!important;margin-top:15px!important}
+.admin-error{color:#b42318!important;font-size:12px!important;margin:8px 0!important}
+@media(max-width:560px){
+ .nav{height:68px;width:calc(100% - 32px)}.hero{width:calc(100% - 32px);padding:42px 0 130px}
+ .hero p{font-size:13px}.main{width:calc(100% - 24px);margin-top:-91px}
+ .converter{padding:23px 17px;border-radius:23px}.card-head{margin-bottom:23px}
+ .amount-box{height:70px;padding:0 13px}.currency{font-size:15px}.swap-row{height:62px}
+ .contact{padding:20px 17px;align-items:flex-start;flex-direction:column}.whatsapp{width:100%}
+ .features{gap:8px}.feature{padding:14px 7px}.feature strong{font-size:11px}.feature span{font-size:9px}
+ .footer-inner{flex-direction:column}.rate-pill{font-size:10px;padding:8px 10px}
+}
+</style>
+</head>
+<body>
+<div class="site-shell">
+ <section class="top">
+  <header class="nav">
+   <a class="brand" href="#" aria-label="Sarki home"><span class="brand-mark">S</span><span>SARKI</span></a>
+   <div class="nav-right"><div class="rate-pill"><i class="rate-dot"></i><span>Exchange desk</span></div></div>
+  </header>
+  <div class="hero">
+   <div class="eyebrow"><span>✦</span> CEDI ⇄ NAIRA</div>
+   <h1>Your money.<br><span>Converted simply.</span></h1>
+   <p>Check how much your Ghanaian Cedis are worth in Nigerian Naira. Clear rates, simple conversions, direct trading support.</p>
+  </div>
+ </section>
+ <main class="main">
+  <section class="converter" aria-label="Currency converter">
+   <div class="card-head">
+    <div class="small">Sarki exchange rate</div>
+    <div class="current-rate" id="rateLine">GH₵1 GHS = ₦122.218 NGN</div>
+   </div>
+   <div class="field-label"><label id="fromLabel" for="amount">You send</label><span id="fromHint">Ghanaian Cedi</span></div>
+   <div class="amount-box">
+    <input id="amount" type="number" inputmode="decimal" min="0" step="any" value="1000" aria-label="Amount to convert">
+    <div class="currency"><span class="flag" id="fromFlag">🇬🇭</span><span id="fromCode">GHS</span></div>
+   </div>
+   <div class="swap-row"><button class="swap" id="swap" aria-label="Swap currencies" title="Swap currencies">↑↓</button></div>
+   <div class="field-label"><label id="toLabel" for="converted">They receive</label><span id="toHint">Nigerian Naira</span></div>
+   <div class="amount-box">
+    <input id="converted" type="text" readonly value="122,218" aria-label="Converted amount">
+    <div class="currency"><span class="flag" id="toFlag">🇳🇬</span><span id="toCode">NGN</span></div>
+   </div>
+   <div class="quick-title">Quick amounts</div>
+   <div class="quick" id="quickAmounts">
+    <button data-amount="100">100</button><button data-amount="500">500</button><button data-amount="1000">1,000</button><button data-amount="5000">5,000</button>
+   </div>
+   <div class="result">
+    <div><div class="result-label">Estimated amount to receive</div><div class="result-value" id="resultValue">₦122,218</div></div>
+    <button class="copy-btn" id="copy">Copy</button>
+   </div>
+   <p class="rate-note">This is an indicative Sarki rate. Final trading rates and amounts are confirmed with you on WhatsApp before a transaction.</p>
+  </section>
+  <section class="contact">
+   <div class="contact-copy"><strong>Ready to exchange?</strong><span>Message Sarki directly to arrange your Cedi ↔ Naira trade.</span></div>
+   <a class="whatsapp" id="whatsapp" href="https://wa.me/2349123040739" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.12 0C5.56 0 .22 5.34.22 11.9c0 2.1.55 4.15 1.6 5.96L.12 24l6.3-1.65a11.9 11.9 0 0 0 5.7 1.45h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.51-8.42ZM12.13 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9a9.83 9.83 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.42c-.3-.15-1.77-.87-2.05-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.96 1.17-.18.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.49-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.52.08-.8.37-.28.3-1.05 1.02-1.05 2.48s1.08 2.88 1.23 3.08c.15.2 2.12 3.24 5.14 4.54.72.31 1.28.5 1.72.64.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.18-1.42-.08-.13-.28-.2-.58-.35Z"/></svg>
+    Chat on WhatsApp
+   </a>
+  </section>
+  <section class="info">
+   <h2>A simpler way to exchange</h2>
+   <p>Whether you're in Ghana and need Naira, or in Nigeria and need Cedis, Sarki helps you check the conversion and speak to us directly.</p>
+   <div class="features">
+    <div class="feature"><div class="feature-icon">⇄</div><strong>Two-way exchange</strong><span>GHS to NGN and NGN to GHS</span></div>
+    <div class="feature"><div class="feature-icon">₵</div><strong>Clear conversion</strong><span>See an estimate before you trade</span></div>
+    <div class="feature"><div class="feature-icon">☏</div><strong>Direct support</strong><span>Arrange your trade on WhatsApp</span></div>
+   </div>
+  </section>
+ </main>
+ <footer class="footer"><div class="footer-inner"><span>© <span id="year"></span> Sarki. Exchange with confidence.</span><button class="admin-link" id="openAdmin">Admin</button></div></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+ <div class="modal">
+  <div class="modal-top"><h2 id="adminTitle">Sarki admin</h2><button class="close" id="closeAdmin" aria-label="Close">×</button></div>
+  <div id="loginPanel">
+   <p>Enter your admin PIN to manage the displayed exchange rate and WhatsApp contact.</p>
+   <label class="admin-field"><span>Admin PIN</span><input id="pin" type="password" inputmode="numeric" placeholder="Enter admin PIN"></label>
+   <p class="admin-error" id="loginError" hidden>Incorrect PIN. Please try again.</p>
+   <button class="primary" id="loginBtn">Continue</button>
+   <p class="admin-warning">Default PIN: <strong>2468</strong>. Change ADMIN_PIN in the code before publishing. This static demo does not provide secure server-side authentication.</p>
+  </div>
+  <div id="settingsPanel" hidden>
+   <p>Update the rate used by the public converter. The rate means how many Naira one Cedi is worth.</p>
+   <label class="admin-field"><span>1 GHS equals (NGN)</span><input id="rateInput" type="number" min="0.000001" step="any"></label>
+   <label class="admin-field"><span>WhatsApp number (country code, no + or spaces)</span><input id="phoneInput" type="tel" inputmode="numeric"></label>
+   <button class="primary" id="saveSettings">Save changes</button>
+   <button class="secondary" id="logoutBtn">Log out</button>
+   <p class="admin-warning">Important: because this is a single-file static website, changes are saved in this browser only. They do not update the rate for other visitors or devices. For a shared live admin dashboard, connect a secure backend/database.</p>
+  </div>
+ </div>
+</div>
+<script>
+(() => {
+ const DEFAULT_RATE = 122.218;
+ const DEFAULT_PHONE = "2349123040739";
+ // Change this PIN before publishing. A front-end PIN is not secure authentication.
+ const ADMIN_PIN = "2468";
+ const $ = id => document.getElementById(id);
+ const state = {
+  rate: Number(localStorage.getItem("sarki_exchange_rate")) || DEFAULT_RATE,
+  phone: localStorage.getItem("sarki_whatsapp") || DEFAULT_PHONE,
+  reverse: false
+ };
+ const fmt = (n, digits=2) => new Intl.NumberFormat("en-NG",{maximumFractionDigits:digits}).format(Number.isFinite(n)?n:0);
+ const money = (n, currency) => (currency==="NGN"?"₦":"GH₵")+fmt(n,2);
+ const toast = message => {
+  $("toast").textContent=message;$("toast").classList.add("show");
+  clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").classList.remove("show"),2200);
+ };
+ function render(){
+  const amount = Math.max(0,Number($("amount").value)||0);
+  const from = state.reverse ? "NGN":"GHS";
+  const to = state.reverse ? "GHS":"NGN";
+  const converted = state.reverse ? amount/state.rate : amount*state.rate;
+  $("fromCode").textContent=from;$("toCode").textContent=to;
+  $("fromFlag").textContent=state.reverse?"🇳🇬":"🇬🇭";
+  $("toFlag").textContent=state.reverse?"🇬🇭":"🇳🇬";
+  $("fromHint").textContent=state.reverse?"Nigerian Naira":"Ghanaian Cedi";
+  $("toHint").textContent=state.reverse?"Ghanaian Cedi":"Nigerian Naira";
+  $("fromLabel").textContent=state.reverse?"You send":"You send";
+  $("toLabel").textContent="They receive";
+  $("converted").value=fmt(converted,2);
+  $("resultValue").textContent=money(converted,to);
+  $("rateLine").textContent=state.reverse
+   ? `₦1 NGN = GH₵${fmt(1/state.rate,4)} GHS`
+   : `GH₵1 GHS = ₦${fmt(state.rate,3)} NGN`;
+  $("copy").dataset.value=money(converted,to);
+  $("whatsapp").href=`https://wa.me/${state.phone}?text=${encodeURIComponent(`Hello Sarki, I want to exchange ${fmt(amount,2)} ${from} to ${to}. The estimated amount is ${money(converted,to)}. Please confirm the current trading rate.`)}`;
+ }
+ $("amount").addEventListener("input",render);
+ $("swap").addEventListener("click",()=>{state.reverse=!state.reverse;render();});
+ document.querySelectorAll("[data-amount]").forEach(btn=>btn.addEventListener("click",()=>{$("amount").value=btn.dataset.amount;render();}));
+ $("copy").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText($("copy").dataset.value);toast("Converted amount copied");}
+  catch(e){toast("Copy is unavailable in this browser");}
+ });
+ $("year").textContent=new Date().getFullYear();
+ $("openAdmin").addEventListener("click",()=>{$("adminModal").classList.add("open");$("pin").value="";$("loginError").hidden=true;$("loginPanel").hidden=false;$("settingsPanel").hidden=true;});
+ $("closeAdmin").addEventListener("click",()=>$("adminModal").classList.remove("open"));
+ $("adminModal").addEventListener("click",e=>{if(e.target===$("adminModal"))$("adminModal").classList.remove("open");});
+ $("loginBtn").addEventListener("click",()=>{
+  if($("pin").value===ADMIN_PIN){
+   $("loginPanel").hidden=true;$("settingsPanel").hidden=false;
+   $("rateInput").value=state.rate;$("phoneInput").value=state.phone;
+  }else{$("loginError").hidden=false;}
+ });
+ $("pin").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click();});
+ $("saveSettings").addEventListener("click",()=>{
+  const rate=Number($("rateInput").value);
+  const phone=$("phoneInput").value.replace(/\D/g,"");
+  if(!(rate>0)){toast("Enter a valid exchange rate");return;}
+  if(phone.length<10||phone.length>15){toast("Enter a valid WhatsApp number");return;}
+  state.rate=rate;state.phone=phone;
+  localStorage.setItem("sarki_exchange_rate",String(rate));
+  localStorage.setItem("sarki_whatsapp",phone);
+  render();$("adminModal").classList.remove("open");toast("Settings saved on this device");
+ });
+ $("logoutBtn").addEventListener("click",()=>{$("settingsPanel").hidden=true;$("loginPanel").hidden=false;$("pin").value="";});
+ render();
+})();
+</script>
+</body>
+</html>
