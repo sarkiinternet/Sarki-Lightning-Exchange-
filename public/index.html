@@ -16,8 +16,8 @@ button,input{font:inherit}button{cursor:pointer}.page{min-height:100vh;display:f
 .nav{height:76px;max-width:1060px;margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20;position:relative;z-index:1}
 .brand{display:flex;align-items:center;gap:11px;color:white;text-decoration:none;font-size:20px;font-weight:900;letter-spacing:.14em}
 .brand-mark{width:39px;height:39px;border-radius:12px;background:var(--lime);color:var(--green);display:grid;place-items:center;font-size:24px;font-weight:950;letter-spacing:-.06em}
-.desk{display:flex;align-items:center;gap:8px;background:#ffffff12;color:#dcebd3;border-radius:30px;padding:9px 13px;font-size:12px;font-weight:650}
-.desk i{width:8px;height:8px;background:var(--lime);border-radius:50%;box-shadow:0 0 0 4px #b7f36b20}
+.nav-wa{display:inline-flex;align-items:center;gap:7px;background:#ffffff16;color:#f1ffe8;border:1px solid #ffffff35;border-radius:30px;padding:9px 13px;font-size:12px;font-weight:700;text-decoration:none;transition:background .2s}
+.nav-wa:hover{background:#ffffff28}.nav-wa svg{width:17px;height:17px;fill:currentColor}
 .hero-copy{max-width:690px;margin:0 auto;text-align:center;padding-top:43px;position:relative;z-index:1}
 .kicker{display:inline-flex;gap:9px;align-items:center;border:1px solid #b7f36b55;color:var(--lime);border-radius:30px;padding:8px 14px;font-size:11px;font-weight:850;letter-spacing:.12em}
 .hero h1{font-size:clamp(32px,6vw,48px);line-height:1.08;letter-spacing:-.055em;margin:21px 0 11px;font-weight:850}
@@ -38,8 +38,13 @@ main{width:min(650px,calc(100% - 28px));margin:-82px auto 0;position:relative;z-
 .currency-tag{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:750;white-space:nowrap;color:#263126}
 .flag{display:inline-flex;width:31px;height:22px;flex:0 0 31px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px #15220e12;vertical-align:middle}.flag svg{display:block;width:100%;height:100%}
 .swapline{height:64px;display:flex;align-items:center;justify-content:center}
-.swap{width:48px;height:48px;border:0;border-radius:50%;background:#baf47a;color:#1f4e0d;font-size:25px;font-weight:750;transition:transform .2s}
-.swap:active{transform:rotate(180deg) scale(.95)}
+.swap{width:44px;height:44px;display:grid;place-items:center;border:1px solid #d6e3cf;border-radius:50%;background:#f4f8f1;color:#285a18;box-shadow:0 2px 5px #173b0b0d;transition:background .2s,box-shadow .2s,transform .2s}
+.swap svg{width:22px;height:22px;transition:transform .25s}
+.swap:hover{background:#e6f4da;box-shadow:0 3px 8px #173b0b1a}
+.swap:active{transform:scale(.94)}
+.swap:active svg{transform:rotate(180deg)}
+.swap:focus-visible,.nav-wa:focus-visible,.wa:focus-visible{outline:3px solid #80ae57;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.swap,.swap svg,.nav-wa{transition:none}}
 .bottom-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
 .estimate{font-size:11px;color:#7c8677;line-height:1.5}
 .copy{border:1px solid #e2e9de;background:#f9fbf7;border-radius:10px;color:#315d20;font-size:11px;font-weight:750;padding:9px 12px}
@@ -47,7 +52,7 @@ main{width:min(650px,calc(100% - 28px));margin:-82px auto 0;position:relative;z-
 .contact{margin:17px auto 0;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#edf5e8;color:#23421a;border:1px solid #e2eddc;border-radius:18px;padding:17px 18px}
 .contact strong{display:block;font-size:14px;margin-bottom:4px}
 .contact span{display:block;font-size:11px;color:#697b61;line-height:1.45}
-.wa{display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap;border-radius:30px;padding:12px 15px;background:#b8f477;color:#204c0c;font-size:12px;font-weight:800}
+.wa{display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap;border-radius:30px;padding:12px 15px;background:#a5d96f;color:#20430f;font-size:12px;font-weight:800}
 .wa svg{width:16px;height:16px;fill:currentColor}
 footer{padding:30px 18px 20px;text-align:center;color:#9aa294;font-size:10px}
 .admin-trigger{position:fixed;left:0;bottom:0;width:100%;height:18px;z-index:5;background:transparent;border:0;opacity:0}
@@ -81,7 +86,10 @@ footer{padding:30px 18px 20px;text-align:center;color:#9aa294;font-size:10px}
  <header class="hero">
   <nav class="nav">
    <a class="brand" href="#"><span class="brand-mark">S</span><span>SARKI</span></a>
-   <div class="desk"><i></i> Exchange desk</div>
+   <a class="nav-wa" id="navWhatsapp" href="https://wa.me/2349123040739" target="_blank" rel="noopener noreferrer" aria-label="Chat with Sarki on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.12 0C5.56 0 .22 5.34.22 11.9c0 2.1.55 4.15 1.6 5.96L.12 24l6.3-1.65a11.9 11.9 0 0 0 5.7 1.45h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.51-8.42ZM12.13 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.9 9.9 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9a9.83 9.83 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.9 9.9Zm5.43-7.42c-.3-.15-1.77-.87-2.05-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.96 1.17-.18.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.49-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.52.08-.8.37-.28.3-1.05 1.02-1.05 2.48s1.08 2.88 1.23 3.08c.15.2 2.12 3.24 5.14 4.54.72.31 1.28.5 1.72.64.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.18-1.42-.08-.13-.28-.2-.58-.35Z"/></svg>
+    WhatsApp
+   </a>
   </nav>
   <div class="hero-copy">
    <div class="kicker">✦ &nbsp; CEDI ⇄ NAIRA</div>
@@ -100,7 +108,7 @@ footer{padding:30px 18px 20px;text-align:center;color:#9aa294;font-size:10px}
     <input id="amount" type="number" min="0" step="any" inputmode="decimal" value="1000" aria-label="Amount to send">
     <div class="currency-tag"><span class="flag" id="sendFlag" aria-label="Ghana flag"></span><span id="sendCode">GHS</span></div>
    </div>
-   <div class="swapline"><button class="swap" id="swap" aria-label="Swap direction">↑↓</button></div>
+   <div class="swapline"><button class="swap" id="swap" type="button" aria-label="Swap currency direction" title="Swap currencies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v15m-4-4 4 4 4-4M16 21V6m-4 4 4-4 4 4"/></svg></button></div>
    <div class="field-head"><label for="converted">They receive</label><span class="currency-name" id="receiveName">Nigerian Naira</span></div>
    <div class="amount-wrap">
     <input id="converted" type="text" readonly value="122,218" aria-label="Amount to receive">
@@ -160,9 +168,10 @@ footer{padding:30px 18px 20px;text-align:center;color:#9aa294;font-size:10px}
   $("sendFlag").innerHTML=flagSvg(from);$("receiveFlag").innerHTML=flagSvg(to);
   $("sendName").textContent=reverse?"Nigerian Naira":"Ghanaian Cedi";
   $("receiveName").textContent=reverse?"Ghanaian Cedi":"Nigerian Naira";
-  $("rateText").textContent=reverse?`₦1 NGN = GH₵${fmt(rates.ngn_to_ghs,6)} GHS`:`GH₵1 GHS = ₦${fmt(rates.ghs_to_ngn,3)} NGN`;
+  $("rateText").textContent=reverse?`₦1 = GH₵${fmt(rates.ngn_to_ghs,6)}`:`GH₵1 = ₦${fmt(rates.ghs_to_ngn,3)}`;
   $("converted").value=fmt(result,2);
   $("copy").dataset.copy=money(result,to);
+  $("navWhatsapp").href=`https://wa.me/${rates.whatsapp_number}`;
   $("whatsapp").href=`https://wa.me/${rates.whatsapp_number}?text=${encodeURIComponent(`Hello Sarki, I want to exchange ${fmt(amt,2)} ${from} to ${to}. Please confirm your current rate and the amount I will receive.`)}`;
  }
  async function loadRates(){
