@@ -26,7 +26,8 @@ const pool = mysql.createPool({
   queueLimit: 0,
   connectTimeout: 15000,
   // SSL disabled for the FreeDB connection, as requested.
-  ssl: undefined
+  ssl: undefined,
+  allowPublicKeyRetrieval: true,
 });
 
 app.set("trust proxy", 1);
