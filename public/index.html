@@ -182,7 +182,7 @@ body{background:radial-gradient(ellipse at 10% 70%,#d7f5d8 0,transparent 42%),li
 (() => {
  const $ = id => document.getElementById(id);
  let rates={ghs_to_ngn:122.218,ngn_to_ghs:0.008182,whatsapp_number:"2349123040739"};
- let reverse=false, adminOpen=false, tapTimes=[];
+ let reverse=true, adminOpen=false, tapTimes=[];
  const fmt=(n,d=2)=>new Intl.NumberFormat("en-NG",{maximumFractionDigits:d}).format(Number.isFinite(n)?n:0);
  const money=(n,c)=>`${c==="NGN"?"₦":"GH₵"}${fmt(n,2)}`;
  function flagSvg(code){
